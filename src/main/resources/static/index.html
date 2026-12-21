@@ -1,0 +1,122 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#142923">
+    <title>BuddyCab - Find your ride</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <main class="page-shell">
+        <header class="topbar">
+            <a class="wordmark" href="/" aria-label="BuddyCab home">
+                <span class="wordmark-icon">b.</span>
+                <span>buddy<span class="wordmark-light">cab</span></span>
+            </a>
+            <nav class="top-links" aria-label="Main navigation">
+                <button class="nav-button" type="button" data-open-dialog="customer-dialog">New customer</button>
+                <button class="nav-button" type="button" data-open-dialog="driver-dialog">Driver registration</button>
+                <button class="nav-button" type="button" data-open-dialog="cab-dialog">Cab registration</button>
+            </nav>
+        </header>
+
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="live-dot"></span> YOUR CITY. YOUR RIDE.</p>
+                <h1 id="hero-title">The good part<br>starts <span>here.</span></h1>
+                <p class="hero-description">A few details, one available cab, and you are on your way. Welcome to a friendlier ride.</p>
+                <div class="hero-points">
+                    <span><i>01</i> Pick your route</span>
+                    <span><i>02</i> See your fare</span>
+                </div>
+            </div>
+            <div class="hero-art">
+                <img class="hero-photo" src="/buddycab-city.jpg" alt="A yellow cab waiting on a city street">
+                <div class="photo-shade"></div>
+                <div class="art-label"><span class="pin">B</span><span><b>BuddyCab is ready</b><small>Your next ride is a few taps away</small></span></div>
+                <div class="ride-ticket"><span class="ticket-icon">GO</span><span><small>MAKE TODAY A LITTLE EASIER</small><b>Find your way.</b></span><span class="ticket-arrow">-&gt;</span></div>
+            </div>
+        </section>
+
+        <section class="booking-section" aria-labelledby="booking-title">
+            <div class="booking-intro">
+                <p class="eyebrow">YOUR NEXT RIDE</p>
+                <h2 id="booking-title">Where can we<br>take you?</h2>
+                <p>Enter your route and distance. BuddyCab will find an available cab and calculate your fare.</p>
+                <div class="booking-decoration"><span class="route-dot"></span><span></span><span class="route-dot end"></span></div>
+                <p class="route-caption">Pickup <b>to</b> destination</p>
+            </div>
+            <div class="booking-panel">
+                <form id="booking-form">
+                    <label class="customer-id-field">Customer ID
+                        <input name="customerId" id="customer-id" type="number" min="1" required placeholder="Create a customer from the top menu">
+                    </label>
+                    <div class="field-row route-fields">
+                        <label>Pickup point
+                            <input name="pickup" required maxlength="120" placeholder="Where should we meet?">
+                        </label>
+                        <span class="route-arrow" aria-hidden="true">-&gt;</span>
+                        <label>Destination
+                            <input name="destination" required maxlength="120" placeholder="Where are you headed?">
+                        </label>
+                    </div>
+                    <label class="distance-field">Trip distance <span class="label-unit">KM</span>
+                        <input name="tripDistanceInKm" type="number" min="0.1" step="0.1" required placeholder="12.5">
+                    </label>
+                    <button class="action-button action-button-bright" type="submit">Find my ride <span aria-hidden="true">-&gt;</span></button>
+                </form>
+                <div class="booking-footnote"><span class="tiny-spark">*</span> Fare is based on your distance and the cab's per-km rate.</div>
+                <div id="booking-result" class="result" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section class="quick-links" aria-label="Registration shortcuts">
+            <div><span class="quick-number">01</span><span><b>New around here?</b><small>Create a customer profile</small></span><button type="button" data-open-dialog="customer-dialog" aria-label="Open customer registration">Register -&gt;</button></div>
+            <div><span class="quick-number">02</span><span><b>Join as a driver</b><small>Register a driver profile</small></span><button type="button" data-open-dialog="driver-dialog" aria-label="Open driver registration">Register -&gt;</button></div>
+            <div><span class="quick-number">03</span><span><b>Add a cab</b><small>Connect a cab to its driver</small></span><button type="button" data-open-dialog="cab-dialog" aria-label="Open cab registration">Register -&gt;</button></div>
+        </section>
+
+        <footer class="footer">
+            <a class="wordmark footer-mark" href="/" aria-label="BuddyCab home"><span class="wordmark-icon">b.</span><span>buddy<span class="wordmark-light">cab</span></span></a>
+            <span>Good rides start with good company. Photo: <a href="https://unsplash.com/photos/yellow-taxi-cab-on-road-near-building-during-daytime-VmW5PID2ITk" target="_blank" rel="noreferrer">Jorge Ramirez / Unsplash</a>.</span>
+            <a class="footer-api" href="/swagger-ui/index.html">Developer API -&gt;</a>
+        </footer>
+    </main>
+
+    <dialog class="register-dialog" id="customer-dialog">
+        <button class="dialog-close" type="button" aria-label="Close dialog">X</button>
+        <p class="eyebrow">WELCOME TO BUDDYCAB</p><h2>Create your profile</h2><p class="dialog-help">Your customer ID will be added to the ride form.</p>
+        <form id="customer-form">
+            <label>Name<input name="name" autocomplete="name" required maxlength="80" placeholder="Your full name"></label>
+            <div class="field-row"><label>Age<input name="age" type="number" min="1" max="120" required placeholder="25"></label><label>Gender<select name="gender"><option>Female</option><option>Male</option><option>Other</option></select></label></div>
+            <label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+            <button class="action-button" type="submit">Create customer <span>-&gt;</span></button>
+        </form><div id="customer-result" class="result" aria-live="polite"></div>
+    </dialog>
+
+    <dialog class="register-dialog" id="driver-dialog">
+        <button class="dialog-close" type="button" aria-label="Close dialog">X</button>
+        <p class="eyebrow">DRIVE WITH BUDDYCAB</p><h2>Register a driver</h2><p class="dialog-help">After registration, use the generated driver ID to add a cab.</p>
+        <form id="driver-form">
+            <label>Name<input name="name" autocomplete="name" required maxlength="80" placeholder="Driver name"></label>
+            <div class="field-row"><label>Age<input name="age" type="number" min="1" max="120" required placeholder="32"></label><label>Gender<select name="gender"><option>Male</option><option>Female</option><option>Other</option></select></label></div>
+            <label>Email<input name="emailId" type="email" autocomplete="email" required placeholder="driver@example.com"></label>
+            <button class="action-button" type="submit">Register driver <span>-&gt;</span></button>
+        </form><div id="driver-result" class="result" aria-live="polite"></div>
+    </dialog>
+
+    <dialog class="register-dialog" id="cab-dialog">
+        <button class="dialog-close" type="button" aria-label="Close dialog">X</button>
+        <p class="eyebrow">ADD TO THE FLEET</p><h2>Register a cab</h2><p class="dialog-help">A cab must be connected to a registered driver.</p>
+        <form id="cab-form">
+            <label>Driver ID<input name="driverId" id="driver-id" type="number" min="1" required placeholder="Driver ID"></label>
+            <div class="field-row"><label>Plate number<input name="cabNumber" required placeholder="TS09AB1234"></label><label>Cab model<input name="cabModel" required placeholder="Sedan"></label></div>
+            <label>Rate per kilometre<input name="perKmRate" type="number" min="0.01" step="0.01" required placeholder="16"></label>
+            <button class="action-button" type="submit">Register cab <span>-&gt;</span></button>
+        </form><div id="cab-result" class="result" aria-live="polite"></div>
+    </dialog>
+
+    <script src="/app.js"></script>
+</body>
+</html>
