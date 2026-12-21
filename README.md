@@ -107,6 +107,4 @@ Booking email is optional. Set `BUDDYCAB_MAIL_FROM`, `SPRING_MAIL_USERNAME`, and
 - There is no authentication or authorization. Do not expose the demo database or application publicly as-is.
 - `spring.jpa.hibernate.ddl-auto=update` is used for local learning. A production deployment should use database migrations, stronger validation, managed secrets, HTTPS, and operational monitoring.
 
-For a fuller explanation of the code and interview walkthrough, read [BUDDYCAB_GUIDE.md](BUDDYCAB_GUIDE.md). Recent changes are summarized in [PROJECT_UPDATES.md](PROJECT_UPDATES.md).
-
 
